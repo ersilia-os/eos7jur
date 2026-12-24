@@ -1,0 +1,66 @@
+{
+  "eos_id": "eos7jur",
+  "slug": "retromol-fingerprint",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "no_training_set",
+  "caveat": "Output is deterministic and depends only on the default ruleset of retromol 3.0.0 (frozen in code/vocabulary.txt, 451 tokens plus <UNK>). The paper's 1,024-bit vector is the width of RetroMol's DuckDB column; only 452 bins are reachable.",
+  "licence_note": "No training data. The ruleset ships in the retromol package under MIT (https://github.com/moltools/retromol/blob/main/LICENSE); the December record recorded that licence.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "retromol-default-ruleset",
+      "status": "none",
+      "dataset_role": "none",
+      "dataset": "RetroMol default retrobiosynthetic ruleset (src/retromol/data), bundled with the retromol 3.0.0 package",
+      "reason_code": "rules",
+      "reason": "RetroMol applies hand-curated retrobiosynthetic rules and counts the matched building blocks; nothing is fitted, so there is no training data. The only external data the model uses: rules that map substructures to polyketide extender units, amino acids and tailoring modifications.",
+      "evidence": "model/framework/code/retromol_predict.py (RuleSet.load_default, _check_vocabulary_drift); install.yml pins retromol 3.0.0; no checkpoints in git or eosvc; github.com/moltools/retromol README ('default set of retrosynthetic rules')",
+      "confidence": "high",
+      "note": "451 monomer rules, at https://github.com/moltools/retromol/tree/78b06c4eb386294b0082f832213fb2e89ee91e7e/src/retromol/data. Rules are hand-curated, not learned. The RetroMol web app queries NPAtlas, MIBiG and antiSMASH entries, but those are not used by this model."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "no training set, ruleset row only",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "data_role none; approved in batch review"
+    },
+    {
+      "gate": "licence",
+      "decision": "MIT, repo-license",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "ruleset ships in the MIT package; approved in batch review"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with provenance table)",
+    "collected": "December 2026",
+    "converted": "2026-12-23"
+  }
+}
